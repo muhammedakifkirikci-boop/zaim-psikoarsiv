@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PSK 301 Klinik Psikoloji — Mak Notları &amp; Zaim Psikoarşiv Mobil Oynatıcı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #fffcf7;
+    --surface: #ffffff;
+    --ink: #2c2825;
+    --muted: #6b635b;
+    --border: #e9dfd2;
+    --gold-bg: #fff6cf;
+    --gold-border: #eab308;
+    --gold-ink: #6e4e00;
+    --red-bg: #fef2f2;
+    --red-border: #dc2626;
+    --red-ink: #881c1c;
+    --pre-1: #0f766e;   /* teal */
+    --pre-2: #4338ca;   /* indigo */
+    --pre-3: #1d4ed8;   /* blue */
+    --post-1: #b45309;  /* amber */
+    --post-2: #be123c;  /* rose */
+    --post-3: #047857;  /* emerald */
+    --cue-bg: #f3ecff;
+    --cue-ink: #5b21b6;
+    --cue-border: #c4b5fd;
+    --shadow: 0 4px 18px rgba(44, 40, 37, 0.06);
+    --player-bg: rgba(34, 30, 27, 0.96);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.62;
+    padding-bottom: 132px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Quicksand', 'Nunito', sans-serif;
+    margin-top: 0;
+    line-height: 1.28;
+  }
+
+  .caveat {
+    font-family: 'Caveat', cursive;
+    font-size: 1.22rem;
+    line-height: 1.3;
+  }
+
+  /* Header */
+  header.hero {
+    background: linear-gradient(135deg, #fff4df 0%, #fefaf2 55%, #edf7f5 100%);
+    border-bottom: 2px solid var(--border);
+    padding: 28px 18px 22px;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+  }
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .pill-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: #fff;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    letter-spacing: 0.02em;
+  }
+  .pill-meta.accent {
+    background: #0f766e;
+    color: #fff;
+    border-color: #0f766e;
+  }
+  .pill-meta.exam {
+    background: #be123c;
+    color: #fff;
+    border-color: #be123c;
+  }
+  header.hero h1 {
+    font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+    margin-bottom: 6px;
+    color: #1f1b18;
+  }
+  header.hero p.subtitle {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+    max-width: 760px;
+  }
+
+  /* Top-of-page Topic Jump Bar */
+  .top-jump-wrap {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(255, 252, 247, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
+  }
+  .top-jump-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    padding-bottom: 2px;
+  }
+  .top-jump-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-right: 4px;
+  }
+  .jump-chip {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 5px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .jump-chip:hover {
+    border-color: #0f766e;
+    color: #0f766e;
+  }
+  .jump-chip.post-chip:hover {
+    border-color: #be123c;
+    color: #be123c;
+  }
+  .jump-chip.active {
+    background: #2c2825;
+    color: #fff;
+    border-color: #2c2825;
+  }
+
+  main {
+    padding: 20px 16px 28px;
+  }
+
+  /* Filter / Part Divider Tabs */
+  .part-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 auto 20px;
+    max-width: 980px;
+  }
+  .part-btn {
+    border: 1.5px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 8px 15px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  .part-btn.active {
+    background: #2c2825;
+    color: #fff;
+    border-color: #2c2825;
+  }
+
+  /* Info / Audit Box */
+  .audit-card {
+    background: #f5f9ff;
+    border: 1.5px solid #bfdbfe;
+    border-left: 5px solid #2563eb;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    font-size: 0.92rem;
+  }
+  .audit-card strong { color: #1e3a8a; }
+  .audit-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin-top: 8px;
+  }
+  .audit-mini {
+    background: #fff;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 0.85rem;
+  }
+
+  /* Part Banners */
+  .part-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 18px;
+    border-radius: 16px;
+    margin: 26px 0 16px;
+    color: #fff;
+  }
+  .part-banner.pre {
+    background: linear-gradient(120deg, #0f766e, #1d4ed8);
+  }
+  .part-banner.post {
+    background: linear-gradient(120deg, #b45309, #be123c);
+  }
+  .part-banner h2 {
+    margin: 0;
+    font-size: 1.32rem;
+    color: #fff;
+  }
+  .part-banner .sub {
+    font-size: 0.85rem;
+    opacity: 0.94;
+  }
+  .part-play-btn {
+    border: 1.5px solid rgba(255,255,255,0.65);
+    background: rgba(255,255,255,0.16);
+    color: #fff;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    padding: 7px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .part-play-btn:hover { background: rgba(255,255,255,0.28); }
+
+  /* Section Card with optional side note */
+  .note-section {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 72px;
+    transition: box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .note-section.flash {
+    border-color: #eab308;
+    box-shadow: 0 0 0 4px rgba(234, 179, 8, 0.25);
+  }
+  .sec-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 2px dashed var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .sec-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    color: #fff;
+    margin-bottom: 5px;
+  }
+  .sec-title {
+    font-size: 1.24rem;
+    margin: 0;
+  }
+  .listen-inline-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #fffcf7;
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .listen-inline-btn:hover { background: #fef3c7; border-color: #d97706; }
+
+  .sec-layout {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 16px;
+    align-items: start;
+  }
+  @media (max-width: 780px) {
+    .sec-layout { grid-template-columns: 1fr; }
+  }
+
+  .side-note {
+    background: #fcf7ee;
+    border: 1.5px dashed #d6c5ae;
+    border-radius: 12px;
+    padding: 11px 13px;
+    font-size: 0.86rem;
+    color: #52473d;
+  }
+  .side-note .caveat {
+    display: block;
+    color: #8a5a19;
+    margin-bottom: 3px;
+    font-size: 1.2rem;
+  }
+
+  /* Color Helpers */
+  .c-pre1 .sec-tag { background: var(--pre-1); }
+  .c-pre1 .sec-title { color: var(--pre-1); }
+  .c-pre2 .sec-tag { background: var(--pre-2); }
+  .c-pre2 .sec-title { color: var(--pre-2); }
+  .c-pre3 .sec-tag { background: var(--pre-3); }
+  .c-pre3 .sec-title { color: var(--pre-3); }
+  .c-post1 .sec-tag { background: var(--post-1); }
+  .c-post1 .sec-title { color: var(--post-1); }
+  .c-post2 .sec-tag { background: var(--post-2); }
+  .c-post2 .sec-title { color: var(--post-2); }
+  .c-post3 .sec-tag { background: var(--post-3); }
+  .c-post3 .sec-title { color: var(--post-3); }
+
+  /* Altın Kutu & Kırmızı Uyarı */
+  .altin-kutu {
+    background: var(--gold-bg);
+    border: 2px solid var(--gold-border);
+    border-radius: 14px;
+    padding: 12px 15px;
+    margin: 14px 0;
+    color: var(--ink);
+  }
+  .altin-label {
+    display: inline-block;
+    background: #eab308;
+    color: #2b1d00;
+    font-weight: 800;
+    font-size: 0.72rem;
+    padding: 2px 9px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .uyari-kutu {
+    background: var(--red-bg);
+    border: 1.5px solid var(--red-border);
+    border-left: 5px solid var(--red-border);
+    border-radius: 12px;
+    padding: 11px 14px;
+    margin: 14px 0;
+    color: var(--red-ink);
+    font-size: 0.91rem;
+  }
+
+  /* Example Cue Pill (written note = short cue; audio = full example!) */
+  .cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: var(--cue-bg);
+    color: var(--cue-ink);
+    border: 1px solid var(--cue-border);
+    font-size: 0.79rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 999px;
+    margin-left: 4px;
+    vertical-align: middle;
+  }
+
+  ul.clean {
+    margin: 6px 0 10px;
+    padding-left: 19px;
+  }
+  ul.clean li { margin-bottom: 5px; font-size: 0.94rem; }
+
+  /* Tables */
+  .table-wrap {
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: #f6efe5;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    color: #2c2825;
+  }
+  tbody tr:nth-child(even) { background: #fffdf9; }
+
+  .svg-card {
+    background: #fffdf8;
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    margin: 12px 0;
+    text-align: center;
+  }
+  .svg-card figcaption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+
+  .footnote {
+    font-size: 0.79rem;
+    color: var(--muted);
+    border-top: 1px dashed var(--border);
+    padding-top: 7px;
+    margin-top: 12px;
+  }
+
+  /* Collapsible Enhanced Mobile Bottom Audio Player (Zaim Psikoarşiv V2) */
+  .player-dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    background: var(--player-bg);
+    color: #fff;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(12px);
+  }
+  .player-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 8px 12px 10px;
+  }
+
+  /* Expandable Topic Drawer */
+  .topic-drawer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.28s ease, padding 0.28s ease;
+    border-bottom: 0 solid rgba(255,255,255,0.1);
+  }
+  .topic-drawer.open {
+    max-height: 46vh;
+    overflow-y: auto;
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
+  }
+  .drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 4px 0 8px;
+  }
+  .drawer-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #fde68a;
+  }
+  .drawer-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .upload-lbl {
+    font-size: 0.72rem;
+    font-weight: 700;
+    background: rgba(255,255,255,0.12);
+    color: #f3f4f6;
+    border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 8px;
+    padding: 3px 8px;
+    cursor: pointer;
+  }
+  .upload-lbl:hover { background: rgba(255,255,255,0.22); }
+  .topic-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 6px;
+  }
+  .topic-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 6px 8px;
+    font-size: 0.79rem;
+  }
+  .topic-item.active-topic {
+    background: rgba(234, 179, 8, 0.22);
+    border-color: #eab308;
+  }
+  .topic-item-name {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .topic-item-name strong {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #fff;
+  }
+  .topic-item-name span {
+    font-size: 0.7rem;
+    color: #d1d5db;
+  }
+  .topic-btns {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .tbtn {
+    border: none;
+    border-radius: 7px;
+    padding: 4px 7px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+  }
+  .tbtn.read {
+    background: #e0f2fe;
+    color: #0c4a6e;
+  }
+  .tbtn.listen {
+    background: #fef08a;
+    color: #713f12;
+  }
+
+  /* Persistent Control Bar */
+  .player-bar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+    flex-wrap: wrap;
+  }
+  .track-pills {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+  }
+  .track-btn {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.08);
+    color: #e5e7eb;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .track-btn.active {
+    background: #eab308;
+    color: #1f1600;
+    border-color: #eab308;
+  }
+  .now-label {
+    font-size: 0.77rem;
+    color: #fde68a;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 280px;
+  }
+  .audio-mode-badge {
+    font-size: 0.67rem;
+    background: rgba(255,255,255,0.12);
+    color: #d1d5db;
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+
+  .player-controls-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ctrl-btn {
+    border: none;
+    background: rgba(255,255,255,0.12);
+    color: #fff;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.78rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .ctrl-btn:hover { background: rgba(255,255,255,0.22); }
+  .ctrl-btn.play {
+    background: #eab308;
+    color: #1f1600;
+    min-width: 44px;
+    font-size: 0.92rem;
+  }
+  .ctrl-btn.drawer-toggle {
+    background: #0f766e;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .scrubber-wrap {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 80px;
+  }
+  .scrubber-wrap input[type="range"] {
+    flex: 1;
+    accent-color: #eab308;
+    cursor: pointer;
+    min-width: 50px;
+  }
+  .time-txt {
+    font-size: 0.72rem;
+    font-variant-numeric: tabular-nums;
+    color: #d1d5db;
+    white-space: nowrap;
+  }
+
+  .toast {
+    position: fixed;
+    top: 66px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #1f1b18;
+    color: #fff;
+    padding: 8px 15px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    z-index: 90;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 560px) {
+    .now-label { max-width: 170px; }
+    .time-txt.hide-sm { display: none; }
+    .ctrl-btn { padding: 6px 8px; font-size: 0.74rem; }
+  }
+</style>
+</head>
+<body>
+
+<div id="toast" class="toast"></div>
+
+<header class="hero">
+  <div class="container">
+    <a href="./" style="display:inline-block;color:#0f766e;font-weight:800;margin-bottom:10px">← Zaim Psikoarşiv · Derslere dön</a>
+    <div class="badge-row">
+      <span class="pill-meta accent">PSK 301 • Klinik Psikoloji</span>
+      <span class="pill-meta">Dr. Faik TAŞÇI • İZÜ</span>
+      <span class="pill-meta">Mak Notları + Sesli Ders</span>
+      <span class="pill-meta exam">Final %60 • Vize %40</span>
+    </div>
+    <h1>Klinik Psikoloji Mak Notu</h1>
+    <p class="subtitle">
+      Mor <strong>💡 İpucu</strong> etiketleri sesli anlatımdaki somut örnekleri çağrıştıracak kısa anahtar kelimelerdir; bir kez dinledikten sonra yalnızca bunlara bakıp tüm örneği hatırlayabilirsin. Aşağıdaki mobil oynatıcıda <strong>Konular</strong> listesi gizlenip açılabilir ve hem <strong>📄 Oku</strong> (sayfa kaydırma) hem <strong>🎧 Dinle</strong> (ses zaman atlama) tuşlarını bir arada sunar.
+    </p>
+  </div>
+</header>
+
+<!-- Top-of-page visual topic jump pills -->
+<nav class="top-jump-wrap" aria-label="Konulara hızlı atlama">
+  <div class="top-jump-inner" id="topJumpBar">
+    <span class="top-jump-label">Konular:</span>
+    <!-- Populated by JS -->
+  </div>
+</nav>
+
+<main>
+  <div class="container">
+
+    <!-- Filter buttons -->
+    <div class="part-switcher">
+      <button class="part-btn active" data-filter="all">Tümü</button>
+      <button class="part-btn" data-filter="pre">Vize Öncesi (Temel İskelet)</button>
+      <button class="part-btn" data-filter="post">Vize Sonrası (Ağırlıklı)</button>
+    </div>
+
+    <!-- Arkadaş Özetleri Değerlendirmesi -->
+    <div class="audit-card">
+      <strong>Arkadaşının Özetleri Değerlendirmesi (1 2, 2, 3 2, 4, 5.pdf)</strong>
+      <div class="audit-grid">
+        <div class="audit-mini"><strong>Genel Kalite:</strong> İyi ve düzenli; slayt başlıkları, tablolar ve temel kavramlar büyük ölçüde korunmuş.</div>
+        <div class="audit-mini"><strong>Vize Sınırı Varsayımı:</strong> <code>3 2.pdf</code> s.7 sonu (Bölüm 19 sonu) vize öncesi kabul edildi; Bölüm 20 (ICD/DSM/PDM) vize sonrasına alındı.</div>
+        <div class="audit-mini"><strong>Hoca Slaytından Geri Eklenenler:</strong> Klinik Psikolog–Psikiyatrist tablosu (Slayt 1, s.48), 41 yaş yönetici örneği (Slayt 4, s.15), Hedef Tahtası A/B/C (Slayt 5, s.37) ve DSM tanı sayısı artışı.</div>
+      </div>
+    </div>
+
+    <!-- ==================== VİZE ÖNCESİ ==================== -->
+    <div class="part-group" data-part="pre">
+      <div class="part-banner pre">
+        <div>
+          <h2>BÖLÜM A • Vize Öncesi (Temel Başlıklar)</h2>
+          <div class="sub">Slayt 1, Slayt 2 ve Slayt 3 (Bölüm 1–19) • Daha az soru beklendiği için öz ve net iskelet</div>
+        </div>
+        <button class="part-play-btn" onclick="switchTrackAndPlay('pre', 0)">🎧 Vize Öncesini Dinle (06:30)</button>
+      </div>
+
+      <!-- SEC 1 -->
+      <section class="note-section c-pre1" id="sec-giris" data-part="pre">
+        <div class="sec-header">
+          <div>
+            <span class="sec-tag">Vize Öncesi • Slayt 1</span>
+            <h3 class="sec-title">1. Klinik Psikolojiye Giriş</h3>
+          </div>
+          <button class="listen-inline-btn" onclick="switchTrackAndPlay('pre', 18)">🎧 00:18</button>
+        </div>
+        <div class="sec-layout">
+          <div>
+            <ul class="clean">
+              <li><strong>Köken:</strong> <em>clinique</em> (FR) / <em>klinikós</em> (GR) = yatağa / yatakta tedaviye ilişkin.</li>
+              <li><strong>5 Temel Aktivite:</strong> Araştırma, Öğretme, Danışmanlık, Değerlendirme, Tedavi/Uygulama.</li>
+              <li><strong>Gereklilikler:</strong> Mesleki eğitim, deneyim, iyi karakter + <strong>klinik tutum</strong>.</li>
+              <li><strong>Sağlık Meslek Hizmet Birimi:</strong> En fazla <strong>3 aynı unvanlı</strong> uzman ortak olur; farklı unvanlar ortak olamaz; en fazla <strong>1 psikolog</strong> çalıştırılabilir.</li>
+            </ul>
+
+            <div class="altin-kutu">
+              <span class="altin-label">ALTIN KUTU #1 • Boulder vs. Vail</span>
+              <div class="table-wrap" style="margin:4px 0 0;">
+                <table>
+                  <thead><tr><th>Model</th><th>Yıl</th><th>Odak</th><th>Derece</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Boulder Modeli</strong></td><td>1949</td><td>Bilim insanı + Uygulayıcı <span class="cue">💡 Laboratuvar + koltuk</span></td><td>PhD</td></tr>
+                    <tr><td><strong>Vail Modeli</strong></td><td>1973</td><td>Doğrudan uygulama ağırlıklı <span class="cue">💡 Doğrudan koltuk</span></td><td>PsyD</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Özellik</th><th>Klinik Psikolog <em>(Slayt 1, s.48)</em></th><th>Psikiyatrist</th></tr></thead>
+                <tbody>
+                  <tr><td>Eğitim</td><td>Psikoloji lisansı + klinik YL</td><td>Tıp fakültesi + uzmanlık</td></tr>
+                  <tr><td>İlaç / Reçete</td><td>Yazamaz</td><td>Yazabilir</td></tr>
+                  <tr><td>Psikoterapi</td><td>Eğitimle yapar</td><td>Eğitimle yapar</td></tr>
+                  <tr><td>Temel Model</td><td>Psikoloji kuramları</td><td>Medikal model</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <aside class="side-note">
+            <span class="caveat">yan not</span>
+            Arkadaşının 1. özetinde Klinik Psikolog vs. Psikiyatrist tablosu eksikti, doğrudan hocanın slaytından geri eklendi.
+          </aside>
+        </div>
+      </section>
+
+      <!-- SEC 2 -->
+      <section class="note-section c-pre2" id="sec-tarihce" data-part="pre">
+        <div class="sec-header">
+          <div>
+            <span class="sec-tag">Vize Öncesi • Slayt 2</span>
+            <h3 class="sec-title">2. Tarihsel Kökenler (3 Gelenek)</h3>
+          </div>
+          <button class="listen-inline-btn" onclick="switchTrackAndPlay('pre', 102)">🎧 01:42</button>
+        </div>
+        <div class="sec-layout">
+          <div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Gelenek</th><th>Öne Çıkan İsim ve Dönüm Noktaları</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Görgül</strong></td><td>Wundt (1879 ilk laboratuvar), Witmer (1896 ilk psikoloji kliniği)</td></tr>
+                  <tr><td><strong>Psikometrik</strong></td><td>Galton (1884), Cattell (1890), Binet-Simon (1905 zeka testi)</td></tr>
+                  <tr><td><strong>Klinik</strong></td><td>Hipokrat (4 sıvı), Edirne Darüşşifası (müzik/su), Pinel (zincirleri çözen), Charcot (hipnoz), Janet (disosiyasyon), Freud (psikanaliz)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="clean">
+              <li><strong>Kraepelin (1896):</strong> Betimsel sınıflandırmanın öncüsü.</li>
+              <li><strong>Savaşlar:</strong> Ordu Alfa &amp; Ordu Beta testleriyle (1920) testler yaygınlaştı.</li>
+              <li><strong>DSM Akışı:</strong> 1952 (I) → 1968 (II) → 1980 (III) → 1994 (IV) → 2013 (5) → 2022 (5-TR).</li>
+            </ul>
+          </div>
+          <aside class="side-note">
+            <span class="caveat">sınav ipucu</span>
+            Tarihlerde ezber yerine kim hangi geleneğe ait ona odaklan: Witmer → Klinik, Wundt → Lab, Binet → Zeka testi.
+          </aside>
+        </div>
+      </section>
+
+      <!-- SEC 3 -->
+      <section class="note-section c-pre3" id="sec-degerlendirme" data-part="pre">
+        <div class="sec-header">
+          <div>
+            <span class="sec-tag">Vize Öncesi • Slayt 3 (Bölüm 1–19)</span>
+            <h3 class="sec-title">3. Klinik Değerlendirme &amp; Psikopatoloji Temelleri</h3>
+          </div>
+          <button class="listen-inline-btn" onclick="switchTrackAndPlay('pre', 175)">🎧 02:55</button>
+        </div>
+        <div class="sec-layout">
+          <div>
+            <ul class="clean">
+              <li><strong>5 Adım:</strong> Sorunu netleştir → Planla → Veri topla → İşle/çıkar → Aktar.</li>
+              <li><strong>4 Veri Kaynağı:</strong> Mülakat, Gözlem, Test, Vaka öyküsü.</li>
+            </ul>
+
+            <div class="altin-kutu">
+              <span class="altin-label">ALTIN KUTU #2 • Karar Hataları, İkilem &amp; Yordama</span>
+              <ul class="clean" style="margin-bottom:0;">
+                <li><strong>4 Karar Hatası:</strong> Aldatıcı ilişkiler, <strong>Çapa takılması</strong> <span class="cue">💡 İlk izlenim zinciri</span>, Doğrulama yanlılığı, Kişisel/kültürel yanlılık.</li>
+                <li><strong>Dalga-Boyu Kalitesi İkilemi:</strong> Geniş tarama mı, derin inceleme mi? <span class="cue">💡 Geniş açı vs. yakın çekim</span></li>
+                <li><strong>Raporun 3 Özelliği:</strong> Açıklık, Amaçlara uygunluk, Kullanışlılık. <strong>Barnum etkisi:</strong> <span class="cue">💡 Burç yorumları</span></li>
+                <li><strong>Yordama:</strong> <em>Taban oranı</em> (görülme sıklığı), <em>Yanlış pozitif</em> <span class="cue">💡 Yangın yokken alarm</span>, <em>Yanlış negatif</em> <span class="cue">💡 Duman varken susan alarm</span></li>
+              </ul>
+            </div>
+
+            <figure class="svg-card">
+              <svg viewBox="0 0 420 120" width="100%" style="max-width:420px;height:auto;" aria-label="Dalga-Boyu Kalitesi İkilemi">
+                <line x1="42" y1="98" x2="395" y2="98" stroke="#6b635b" stroke-width="2"/>
+                <line x1="42" y1="14" x2="42" y2="98" stroke="#6b635b" stroke-width="2"/>
+                <path d="M 62 28 Q 210 50 375 88" fill="none" stroke="#1d4ed8" stroke-width="3.5" stroke-linecap="round"/>
+                <circle cx="80" cy="31" r="5.5" fill="#1d4ed8"/>
+                <circle cx="355" cy="83" r="5.5" fill="#be123c"/>
+                <text x="80" y="21" font-family="Nunito" font-size="10.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">Geniş Açı (Az Derinlik)</text>
+                <text x="328" y="72" font-family="Nunito" font-size="10.5" font-weight="700" fill="#be123c" text-anchor="middle">Yakın Çekim (Derin, Dar)</text>
+                <text x="218" y="114" font-family="Nunito" font-size="10.5" font-weight="700" fill="#52473d" text-anchor="middle">Kapsam Genişliği (Bandwidth) →</text>
+                <text x="15" y="58" font-family="Nunito" font-size="10" font-weight="700" fill="#52473d" transform="rotate(-90 15 58)" text-anchor="middle">Derinlik</text>
+              </svg>
+              <figcaption>Dalga-Boyu Kalitesi İkilemi: Aynı anda hem maksimum genişlik hem maksimum derinlik yakalanamaz.</figcaption>
+            </figure>
+
+            <ul class="clean">
+              <li><strong>3 Anormallik Yaklaşımı:</strong> İstatistiksel norm, Öznel psikolojik ağrı, İşlev bozukluğu.</li>
+              <li><strong>Klinik Dil:</strong> <em>İşaret</em> (nesnel <span class="cue">💡 40°C ateş</span>), <em>Belirti</em> (öznel <span class="cue">💡 “Başım ağrıyor”</span>), <em>Sendrom</em> (ikisinin kümesi).</li>
+              <li><strong>Felsefi Temeller (Bölüm 18–19):</strong> Normal/anormal tarihsel olarak değişir (eşcinselliğin DSM’den çıkarılması). İki odak: <strong>Semptomun kendisi</strong> vs. <strong>Temel sebep</strong>.</li>
+            </ul>
+          </div>
+          <aside class="side-note">
+            <span class="caveat">ayrım notu</span>
+            Arkadaşının <code>3 2.pdf</code> özetinde 7. sayfanın tam sonu burası. Bölüm 20 (ICD/DSM/PDM) Vize Sonrasına alınmıştır.
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== VİZE SONRASI ==================== -->
+    <div class="part-group" data-part="post">
+      <div class="part-banner post">
+        <div>
+          <h2>BÖLÜM B • Vize Sonrası (Yüksek Sınav Önceliği)</h2>
+          <div class="sub">Slayt 3 (Bölüm 20: ICD/DSM/PDM) • Slayt 4 (Görüşme ve Gözlem) • Slayt 5 (Ölçme ve Etik)</div>
+        </div>
+        <button class="part-play-btn" onclick="switchTrackAndPlay('post', 0)">🎧 Vize Sonrasını Dinle (10:17)</button>
+      </div>
+
+      <!-- SEC 4 -->
+      <section class="note-section c-post1" id="sec-siniflama" data-part="post">
+        <div class="sec-header">
+          <div>
+            <span class="sec-tag">Vize Sonrası • Slayt 3 (Bölüm 20)</span>
+            <h3 class="sec-title">4. Sınıflandırma Sistemleri: ICD-10, DSM-5 &amp; PDM</h3>
+          </div>
+          <button class="listen-inline-btn" onclick="switchTrackAndPlay('post', 14)">🎧 00:14</button>
+        </div>
+        <div class="sec-layout">
+          <div>
+            <ul class="clean">
+              <li><strong>ICD-10 (DSÖ):</strong> 10 ana kategori.</li>
+              <li><strong>DSM-5 (2013):</strong> 4 bilgi türü içerir — tanısal özellikler, ilişkili özellikler/bozukluklar, laboratuvar bulguları, yaş/kültür/cinsiyet özellikleri.</li>
+            </ul>
+
+            <div class="altin-kutu">
+              <span class="altin-label">ALTIN KUTU #3 • DSM Eleştirileri &amp; PDM Eksenleri</span>
+              <ul class="clean" style="margin-bottom:6px;">
+                <li><strong>Kategorik vs. Boyutsal:</strong> Kategorik = var/yok <span class="cue">💡 Işık anahtarı</span> • Boyutsal = dereceli <span class="cue">💡 Kısma düğmesi</span> (Büyük Beşli).</li>
+                <li><strong>Diğer Eleştiriler:</strong> Güvenirlik sorunu (farklı uzman → farklı tanı) &amp; <strong>Komorbidite</strong> (çoklu tanı birlikteliği).</li>
+              </ul>
+              <div class="table-wrap" style="margin:0;">
+                <table>
+                  <thead><tr><th>PDM Ekseni</th><th>Odak</th><th>DSM vs. PDM Temel Farkı</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>P-Ekseni</strong></td><td>Kişilik örüntüleri / bozuklukları</td><td rowspan="3"><strong>DSM</strong> klinik sendromdan başlar, kişiliği ikincil görür.<br/><strong>PDM</strong> kişiliği merkeze alır, belirtiyi kişilik içinde okur.</td></tr>
+                    <tr><td><strong>M-Ekseni</strong></td><td>Ruhsal işlevsellik</td></tr>
+                    <tr><td><strong>S-Ekseni</strong></td><td>Öznel belirti &amp; kaygılar</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="footnote">Slayt notu: DSM baskılarında tanı sayısı 1952’de ~106’dan 1994’te ~360+ düzeyine yükselmiştir (slayt grafiği s.88).</div>
+          </div>
+          <aside class="side-note">
+            <span class="caveat">çok kritik!</span>
+            Klasik soruda “DSM ile PDM arasındaki temel farkı yaz” gelirse ilk cümle: <em>DSM sendromdan, PDM kişilikten başlar.</em>
+          </aside>
+        </div>
+      </section>
+
+      <!-- SEC 5 -->
+      <section class="note-section c-post2" id="sec-gorusme" data-part="post">
+        <div class="sec-header">
+          <div>
+            <span class="sec-tag">Vize Sonrası • Slayt 4</span>
+            <h3 class="sec-title">5. Klinik Görüşme, Varyans Hataları &amp; Gözlem</h3>
+          </div>
+          <button class="listen-inline-btn" onclick="switchTrackAndPlay('post', 112)">🎧 01:52</button>
+        </div>
+        <div class="sec-layout">
+          <div>
+            <ul class="clean">
+              <li><strong>Amaca göre (5):</strong> İlk, Oryantasyon, Kriz, Problem/Sevk, Sonlandırma.</li>
+              <li><strong>Yapıya göre (3):</strong> Yapılandırılmamış, Yarı-yapılandırılmış, Yapılandırılmış.</li>
+              <li><strong>Süreler:</strong> Psikoterapi <strong>45–50 dk</strong> • Değerlendirme <strong>1–1,5 saat</strong> • Kriz <strong>10–20 dk</strong>.</li>
+            </ul>
+
+            <div class="uyari-kutu">
+              <strong>KIRMIZI UYARI • Görüşmede 3 Hata Kaynağı (Varyanslar):</strong><br/>
+              1. <strong>Hasta varyansı:</strong> Kişinin kendisi değişir. <span class="cue">💡 Sabah neşeli / akşam yorgun</span><br/>
+              2. <strong>Bilgi varyansı:</strong> Uzman farklı soru sorar. <span class="cue">💡 Biri uykuyu sorar, diğeri sormaz</span><br/>
+              3. <strong>Ölçüt varyansı:</strong> Aynı bilgiye farklı tanı konur. <span class="cue">💡 Depresyon vs. uyum bozukluğu</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Oturma Düzeni (SVG aşağıda)</th><th>Yaklaşım</th><th>Hızlı Anahtar</th></tr></thead>
+                <tbody>
+                  <tr><td>Divan</td><td>Psikoanaliz</td><td>Terapist görüş alanında değil</td></tr>
+                  <tr><td>Berjer koltuk</td><td>Davranışçı terapi</td><td>Yapılandırılmış, karşılıklı</td></tr>
+                  <tr><td>Eşit / simetrik koltuk</td><td>Danışan odaklı</td><td>Eşitlik ve koşulsuz kabul</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <figure class="svg-card">
+              <svg viewBox="0 0 430 88" width="100%" style="max-width:430px;height:auto;" aria-label="Terapi Oturma Düzenleri">
+                <!-- Psikoanaliz -->
+                <rect x="14" y="16" width="118" height="58" rx="10" fill="#fef2f2" stroke="#fca5a5"/>
+                <rect x="30" y="39" width="62" height="16" rx="6" fill="#be123c"/>
+                <circle cx="106" cy="47" r="10" fill="#2c2825"/>
+                <text x="73" y="29" font-family="Nunito" font-size="9.5" font-weight="800" fill="#881c1c" text-anchor="middle">Psikoanaliz (Divan)</text>
+                <!-- Davranışçı -->
+                <rect x="156" y="16" width="118" height="58" rx="10" fill="#fffbeb" stroke="#fcd34d"/>
+                <rect x="176" y="36" width="24" height="22" rx="5" fill="#b45309"/>
+                <rect x="230" y="36" width="24" height="22" rx="5" fill="#2c2825"/>
+                <line x1="204" y1="47" x2="226" y2="47" stroke="#9ca3af" stroke-dasharray="3,2"/>
+                <text x="215" y="29" font-family="Nunito" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">Davranışçı (Berjer)</text>
+                <!-- Danışan odaklı -->
+                <rect x="298" y="16" width="118" height="58" rx="10" fill="#ecfdf5" stroke="#6ee7b7"/>
+                <circle cx="332" cy="47" r="11" fill="#047857"/>
+                <circle cx="382" cy="47" r="11" fill="#047857"/>
+                <text x="357" y="29" font-family="Nunito" font-size="9.5" font-weight="800" fill="#065f46" text-anchor="middle">Danışan Odaklı (Eşit)</text>
+              </svg>
+              <figcaption>Slayt 4'teki terapi yaklaşımlarına göre oturma düzeni.</figcaption>
+            </figure>
+
+            <div class="altin-kutu">
+              <span class="altin-label">ALTIN KUTU #4 • Mahremiyetin 7 İstisnası</span>
+              <strong>En başta danışana açıklanır:</strong> (1) Danışanın yazılı izni, (2) İntihar riski, (3) Başkasına zarar tehlikesi, (4) Çocuk istismarı, (5) Cinsel/fiziksel taciz, (6) Yaşlı istismarı, (7) Mahkeme kararı.
+            </div>
+
+            <ul class="clean">
+              <li><strong>Ortak Çalışma Alanı:</strong> <span class="cue">💡 41 yaş yönetici</span> — İş yerindeki karşılaştırma örüntüsü görüşme odasında canlandı; içgörü → araştırıcı psikoterapi.</li>
+              <li><strong>Doğal Gözlem (7 tür):</strong> Katılımcı, Örtük ölçümler, Hastane/klinik, Okul, Ev, İçeridekiler, Kendini gözlem.</li>
+              <li><strong>Sistematik / Kontrollü Gözlem (5 tür):</strong> Performans, Rol oynama (davranış provası), Fizyolojik, Sanal gerçeklik, <strong>Davranışsal kaçınma testi</strong> <span class="cue">💡 Köpek fobisi</span>.</li>
+            </ul>
+          </div>
+          <aside class="side-note">
+            <span class="caveat">geri eklendi!</span>
+            41 yaş yönetici diyaloğu arkadaş özetinde yoktu; sesli anlatımda tüm detayıyla var. İpucuna bakıp hatırla!
+          </aside>
+        </div>
+      </section>
+
+      <!-- SEC 6 -->
+      <section class="note-section c-post3" id="sec-olcme" data-part="post">
+        <div class="sec-header">
+          <div>
+            <span class="sec-tag">Vize Sonrası • Slayt 5</span>
+            <h3 class="sec-title">6. Psikolojik Ölçme, Güvenirlik, Geçerlik &amp; Etik</h3>
+          </div>
+          <button class="listen-inline-btn" onclick="switchTrackAndPlay('post', 336)">🎧 05:36</button>
+        </div>
+        <div class="sec-layout">
+          <div>
+            <ul class="clean">
+              <li><strong>Ölçme vs. Değerlendirme:</strong> Ölçme = sayıya dökme; Değerlendirme = karar verme. <span class="cue">💡 80 almak vs. geçmek</span></li>
+              <li><strong>4 İşlev:</strong> Seçme, Sınıflama, Yöntem etkisi araştırma, Hipotez sınama.</li>
+              <li><strong>Psikometrik vs. Klinik:</strong> Standart/sayı odaklı vs. bireyi bütünüyle/bağlamda anlama.</li>
+            </ul>
+
+            <div class="altin-kutu">
+              <span class="altin-label">ALTIN KUTU #5 • Testlerin 5 Temel Niteliği</span>
+              <ol style="margin:4px 0 0;padding-left:18px;font-size:0.92rem;">
+                <li><strong>Standardizasyon:</strong> Herkese aynı yönerge, süre, koşul (6 nokta).</li>
+                <li><strong>Güvenirlik:</strong> Tutarlılık. <strong>r = 0.78</strong> → %78 gerçek varyans, %22 hata. (Zeka ~0.90, Kişilik ~0.70). <strong>5 Tür:</strong> Test-tekrar test, İç tutarlılık (KR-20 / Cronbach Alfa), Puanlayıcılar arası, Paralel form, İki yarım test.</li>
+                <li><strong>Geçerlik:</strong> Doğru şeyi ölçme. <strong>7 Tür:</strong> Kapsam <span class="cue">💡 Tek üniteli final</span>, Yordama, Görünüş, Yapı, Yakınsak, Ayırt edici, Genelleme.</li>
+                <li><strong>Normlar:</strong> Ulusal, yerel, yaş, cinsiyet, sınıf.</li>
+                <li><strong>Klinik Yarar:</strong> Zaman, maliyet ve bilgi açısından işe yararlık.</li>
+              </ol>
+            </div>
+
+            <!-- Target A / B / C SVG restored from Slide 5 p.37 -->
+            <figure class="svg-card">
+              <svg viewBox="0 0 430 128" width="100%" style="max-width:430px;height:auto;" aria-label="Hedef Tahtası Güvenirlik ve Geçerlik">
+                <!-- Target A -->
+                <g transform="translate(72,56)">
+                  <circle r="38" fill="#fff" stroke="#9ca3af" stroke-width="1.5"/>
+                  <circle r="25" fill="#fff" stroke="#9ca3af" stroke-width="1.5"/>
+                  <circle r="11" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+                  <circle cx="-18" cy="-16" r="3.2" fill="#047857"/>
+                  <circle cx="-13" cy="-21" r="3.2" fill="#047857"/>
+                  <circle cx="-22" cy="-22" r="3.2" fill="#047857"/>
+                  <circle cx="-17" cy="-25" r="3.2" fill="#047857"/>
+                  <text y="52" font-family="Nunito" font-size="10" font-weight="800" fill="#1f1b18" text-anchor="middle">A: Güvenirlik ↑ Geçerlik ↓</text>
+                  <text y="64" font-family="Nunito" font-size="9" fill="#5b21b6" text-anchor="middle">💡 Bozuk baskül</text>
+                </g>
+                <!-- Target B -->
+                <g transform="translate(215,56)">
+                  <circle r="38" fill="#fff" stroke="#9ca3af" stroke-width="1.5"/>
+                  <circle r="25" fill="#fff" stroke="#9ca3af" stroke-width="1.5"/>
+                  <circle r="11" fill="#fecaca" stroke="#dc2626" stroke-width="1.5"/>
+                  <circle cx="-24" cy="-12" r="3.2" fill="#be123c"/>
+                  <circle cx="20" cy="-22" r="3.2" fill="#be123c"/>
+                  <circle cx="25" cy="18" r="3.2" fill="#be123c"/>
+                  <circle cx="-14" cy="24" r="3.2" fill="#be123c"/>
+                  <text y="52" font-family="Nunito" font-size="10" font-weight="800" fill="#1f1b18" text-anchor="middle">B: İkisi de ↓ (Dağınık)</text>
+                  <text y="64" font-family="Nunito" font-size="9" fill="#6b635b" text-anchor="middle">Rastgele hatalı</text>
+                </g>
+                <!-- Target C -->
+                <g transform="translate(358,56)">
+                  <circle r="38" fill="#fff" stroke="#9ca3af" stroke-width="1.5"/>
+                  <circle r="25" fill="#fff" stroke="#9ca3af" stroke-width="1.5"/>
+                  <circle r="11" fill="#bbf7d0" stroke="#047857" stroke-width="1.5"/>
+                  <circle cx="-2" cy="-2" r="3.2" fill="#047857"/>
+                  <circle cx="3" cy="-3" r="3.2" fill="#047857"/>
+                  <circle cx="-3" cy="3" r="3.2" fill="#047857"/>
+                  <circle cx="2" cy="2" r="3.2" fill="#047857"/>
+                  <text y="52" font-family="Nunito" font-size="10" font-weight="800" fill="#047857" text-anchor="middle">C: İkisi de ↑ (İdeal)</text>
+                  <text y="64" font-family="Nunito" font-size="9" fill="#047857" text-anchor="middle">Tutarlı + Doğru</text>
+                </g>
+              </svg>
+              <figcaption>Hedef Tahtası (Slayt 5, s.37): Güvenilir olmadan geçerli olamaz; güvenilir olup geçersiz olabilir.</figcaption>
+            </figure>
+
+            <ul class="clean">
+              <li><strong>Puanı Etkileyen 4 Faktör:</strong> Test özellikleri, uygulayan kişi, ortam, katılımcı.</li>
+              <li><strong>7 Etik Standart:</strong> Yetkinlik, Profesyonel/bilimsel sorumluluk, Dürüstlük, İnsan haklarına saygı, Başkalarının refahını gözetme, Sosyal sorumluluk, Test materyallerine erişim.</li>
+            </ul>
+          </div>
+          <aside class="side-note">
+            <span class="caveat">banko formül</span>
+            <code>r = 0.78</code> sorulursa: %78 gerçek varyans, <code>1 - 0.78 = %22</code> hata varyansı!
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <!-- HOCA SORU ADAYLARI & HIZLI KONTROL -->
+    <section class="note-section" id="sec-kontrol" data-part="post" style="border-color:#d97706;">
+      <div class="sec-header">
+        <div>
+          <span class="sec-tag" style="background:#2c2825;">Kapanış Kontrolü</span>
+          <h3 class="sec-title">Hoca Soru Adayları &amp; Hızlı Kontrol Tablosu</h3>
+        </div>
+        <button class="listen-inline-btn" onclick="switchTrackAndPlay('post', 585)">🎧 09:45</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Soru Adayı</th><th>Öncelik</th><th>Kısa Cevap / İpucu</th><th>Hatırladım ✓</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Boulder vs. Vail model farkı nedir?</td><td>Vize Öncesi</td><td>1949 Bilim+Uygulama (PhD) vs. 1973 Uygulama (PsyD)</td><td style="text-align:center;"><input type="checkbox" aria-label="Boulder kontrol"/></td></tr>
+            <tr><td>Klinik psikolog ilaç yazabilir mi?</td><td>Vize Öncesi</td><td>Hayır (tıp mezunu değil); psikoterapi eğitimle yapar</td><td style="text-align:center;"><input type="checkbox" aria-label="İlaç kontrol"/></td></tr>
+            <tr><td>DSM ile PDM’nin temel farkı nedir?</td><td>Vize Sonrası</td><td>DSM sendromdan başlar; PDM kişiliği merkeze alır (P-M-S)</td><td style="text-align:center;"><input type="checkbox" aria-label="DSM PDM kontrol"/></td></tr>
+            <tr><td>Görüşmede 3 varyans hatasını yazınız.</td><td>Vize Sonrası</td><td>Hasta varyansı, Bilgi varyansı, Ölçüt varyansı</td><td style="text-align:center;"><input type="checkbox" aria-label="Varyans kontrol"/></td></tr>
+            <tr><td>Mahremiyetin 7 istisnasını sayınız.</td><td>Vize Sonrası</td><td>İzin, intihar, başkasına tehlike, çocuk, taciz, yaşlı, mahkeme</td><td style="text-align:center;"><input type="checkbox" aria-label="Mahremiyet kontrol"/></td></tr>
+            <tr><td>Güvenirlik 0.78 ise ne anlama gelir?</td><td>Vize Sonrası</td><td>%78 gerçek varyans, %22 hata varyansı</td><td style="text-align:center;"><input type="checkbox" aria-label="Güvenirlik kontrol"/></td></tr>
+            <tr><td>Hedef A’daki durum nedir?</td><td>Vize Sonrası</td><td>Yüksek güvenirlik, düşük geçerlik (bozuk baskül)</td><td style="text-align:center;"><input type="checkbox" aria-label="Hedef A kontrol"/></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<!-- ==================== GELİŞMİŞ MOBİL ALT OYNATICI (ZAİM PSİKOARŞİV V2) ==================== -->
+<div class="player-dock" id="playerDock">
+  <div class="player-inner">
+
+    <!-- Collapsible Topic Drawer (Gizle / Aç) -->
+    <div class="topic-drawer" id="topicDrawer">
+      <div class="drawer-head">
+        <span class="drawer-title">📚 Konu Seç (Oku &amp; Dinle)</span>
+        <div class="drawer-actions">
+          <button class="ctrl-btn" style="padding:3px 8px;font-size:0.72rem;" id="closeDrawerBtn">Gizle ▾</button>
+        </div>
+      </div>
+      <div class="topic-list" id="drawerTopicList">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Always-Visible Track Info & Switcher -->
+    <div class="player-bar-top">
+      <div class="track-pills">
+        <button class="track-btn active" id="trackPreBtn" onclick="switchTrack('pre')">Vize Öncesi</button>
+        <button class="track-btn" id="trackPostBtn" onclick="switchTrack('post')">Vize Sonrası</button>
+      </div>
+      <span class="now-label" id="nowTopicLabel">1. Klinik Psikolojiye Giriş</span>
+      <span class="audio-mode-badge" id="audioModeBadge">Sesli Ders</span>
+    </div>
+
+    <!-- Always-Visible Playback Controls -->
+    <div class="player-controls-row">
+      <button class="ctrl-btn" id="back15Btn" title="15 saniye geri">-15</button>
+      <button class="ctrl-btn play" id="playPauseBtn" title="Oynat / Duraklat">▶</button>
+      <button class="ctrl-btn" id="fwd15Btn" title="15 saniye ileri">+15</button>
+
+      <div class="scrubber-wrap">
+        <span class="time-txt" id="curTimeTxt">00:00</span>
+        <input type="range" id="seekBar" min="0" max="390" value="0" aria-label="Ses ilerleme çubuğu" />
+        <span class="time-txt hide-sm" id="durTimeTxt">06:30</span>
+      </div>
+
+      <button class="ctrl-btn" id="speedBtn" title="Oynatma hızı">1x</button>
+      <button class="ctrl-btn drawer-toggle" id="toggleDrawerBtn" aria-expanded="false">
+        <span id="toggleDrawerIcon">▲</span> Konular
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<audio id="realAudioEl" preload="metadata"></audio>
+
+<script>
+const TRACKS = {
+  pre: {
+    id: 'pre',
+    title: 'Vize Öncesi',
+    duration: 390,
+    topics: [
+      { id: 'sec-giris', short: '1. Giriş & Modeller', label: '1. Klinik Psikolojiye Giriş', time: 18, part: 'pre' },
+      { id: 'sec-tarihce', short: '2. Tarihçe', label: '2. Tarihsel Kökenler (3 Gelenek)', time: 102, part: 'pre' },
+      { id: 'sec-degerlendirme', short: '3. Değerlendirme', label: '3. Klinik Değerlendirme & Temeller', time: 175, part: 'pre' }
+    ]
+  },
+  post: {
+    id: 'post',
+    title: 'Vize Sonrası',
+    duration: 617,
+    topics: [
+      { id: 'sec-siniflama', short: '4. ICD / DSM / PDM', label: '4. Sınıflandırma Sistemleri', time: 14, part: 'post' },
+      { id: 'sec-gorusme', short: '5. Görüşme & Gözlem', label: '5. Klinik Görüşme, Varyans & Gözlem', time: 112, part: 'post' },
+      { id: 'sec-olcme', short: '6. Ölçme & Etik', label: '6. Ölçme, Güvenirlik, Geçerlik & Etik', time: 336, part: 'post' },
+      { id: 'sec-kontrol', short: '✓ Kontrol', label: 'Hoca Soru Adayları & Kontrol', time: 585, part: 'post' }
+    ]
+  }
+};
+
+const AUDIO_FILES = {pre: './psk301_vize_oncesi_mak_notu.mp3', post: './psk301_vize_sonrasi_mak_notu.mp3'};
+const ALL_TOPICS = [...TRACKS.pre.topics, ...TRACKS.post.topics];
+
+const state = {
+  track: 'pre',
+  currentTime: 0,
+  isPlaying: false,
+  speedIdx: 0,
+  speeds: [1, 1.25, 1.5],
+  drawerOpen: false,
+  hasRealAudio: true,
+  timerId: null
+};
+
+const audioEl = document.getElementById('realAudioEl');
+const seekBar = document.getElementById('seekBar');
+const curTimeTxt = document.getElementById('curTimeTxt');
+const durTimeTxt = document.getElementById('durTimeTxt');
+const nowTopicLabel = document.getElementById('nowTopicLabel');
+const playPauseBtn = document.getElementById('playPauseBtn');
+const speedBtn = document.getElementById('speedBtn');
+const topicDrawer = document.getElementById('topicDrawer');
+const toggleDrawerBtn = document.getElementById('toggleDrawerBtn');
+const toggleDrawerIcon = document.getElementById('toggleDrawerIcon');
+const drawerTopicList = document.getElementById('drawerTopicList');
+const topJumpBar = document.getElementById('topJumpBar');
+const audioModeBadge = document.getElementById('audioModeBadge');
+const toastEl = document.getElementById('toast');
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = Math.floor(s / 60);
+  const r = s % 60;
+  return `${String(m).padStart(2,'0')}:${String(r).padStart(2,'0')}`;
+}
+
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2100);
+}
+
+function getActiveTopic() {
+  const list = TRACKS[state.track].topics;
+  let active = list[0];
+  for (const t of list) {
+    if (state.currentTime >= t.time) active = t;
+  }
+  return active;
+}
+
+function renderTopJumpBar() {
+  const existing = topJumpBar.querySelectorAll('.jump-chip');
+  existing.forEach(n => n.remove());
+  ALL_TOPICS.forEach(t => {
+    const btn = document.createElement('button');
+    btn.className = 'jump-chip' + (t.part === 'post' ? ' post-chip' : '');
+    btn.textContent = t.short;
+    btn.dataset.targetId = t.id;
+    btn.addEventListener('click', () => jumpVisual(t.id, t.part));
+    topJumpBar.appendChild(btn);
+  });
+}
+
+function renderDrawerTopics() {
+  drawerTopicList.innerHTML = '';
+  const active = getActiveTopic();
+  TRACKS[state.track].topics.forEach(t => {
+    const row = document.createElement('div');
+    row.className = 'topic-item' + (active && active.id === t.id ? ' active-topic' : '');
+    row.innerHTML = `
+      <div class="topic-item-name">
+        <strong>${t.label}</strong>
+        <span>${TRACKS[state.track].title} • ${fmtTime(t.time)}</span>
+      </div>
+      <div class="topic-btns">
+        <button class="tbtn read" type="button">📄 Oku</button>
+        <button class="tbtn listen" type="button">🎧 Dinle</button>
+      </div>
+    `;
+    row.querySelector('.tbtn.read').addEventListener('click', () => {
+      jumpVisual(t.id, t.part);
+      setDrawerOpen(false);
+    });
+    row.querySelector('.tbtn.listen').addEventListener('click', () => {
+      seekTo(t.time);
+      if (!state.isPlaying) togglePlay(true);
+      showToast(`🎧 ${t.short} (${fmtTime(t.time)})`);
+    });
+    drawerTopicList.appendChild(row);
+  });
+}
+
+function syncUI() {
+  const tr = TRACKS[state.track];
+  const dur = state.hasRealAudio && isFinite(audioEl.duration) ? audioEl.duration : tr.duration;
+  seekBar.max = Math.floor(dur);
+  seekBar.value = Math.min(Math.floor(state.currentTime), Math.floor(dur));
+  curTimeTxt.textContent = fmtTime(state.currentTime);
+  durTimeTxt.textContent = fmtTime(dur);
+
+  document.getElementById('trackPreBtn').classList.toggle('active', state.track === 'pre');
+  document.getElementById('trackPostBtn').classList.toggle('active', state.track === 'post');
+
+  const active = getActiveTopic();
+  nowTopicLabel.textContent = active ? active.label : tr.title;
+  playPauseBtn.textContent = state.isPlaying ? '⏸' : '▶';
+  speedBtn.textContent = `${state.speeds[state.speedIdx]}x`;
+
+  topJumpBar.querySelectorAll('.jump-chip').forEach(ch => {
+    ch.classList.toggle('active', active && ch.dataset.targetId === active.id);
+  });
+  renderDrawerTopics();
+}
+
+function jumpVisual(sectionId, part) {
+  const activeFilterBtn = document.querySelector('.part-btn.active');
+  if (activeFilterBtn && activeFilterBtn.dataset.filter !== 'all' && activeFilterBtn.dataset.filter !== part) {
+    applyFilter('all');
+  }
+  const el = document.getElementById(sectionId);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+  setTimeout(() => el.classList.remove('flash'), 1200);
+}
+
+function seekTo(sec) {
+  const dur = state.hasRealAudio && isFinite(audioEl.duration) ? audioEl.duration : TRACKS[state.track].duration;
+  state.currentTime = Math.max(0, Math.min(dur, sec));
+  if (state.hasRealAudio) {
+    audioEl.currentTime = state.currentTime;
+  }
+  syncUI();
+}
+
+function startSimTimer() {
+  clearInterval(state.timerId);
+  state.timerId = setInterval(() => {
+    if (!state.isPlaying || state.hasRealAudio) return;
+    state.currentTime += 0.5 * state.speeds[state.speedIdx];
+    if (state.currentTime >= TRACKS[state.track].duration) {
+      state.currentTime = TRACKS[state.track].duration;
+      state.isPlaying = false;
+      clearInterval(state.timerId);
+    }
+    syncUI();
+  }, 500);
+}
+
+function togglePlay(forceState) {
+  const next = typeof forceState === 'boolean' ? forceState : !state.isPlaying;
+  state.isPlaying = next;
+  if (state.hasRealAudio) {
+    if (next) {
+      audioEl.play().catch(() => {
+        state.isPlaying = false;
+        showToast('Ses yüklenemedi. İnternet bağlantını kontrol edip tekrar dene.');
+        syncUI();
+      });
+    } else {
+      audioEl.pause();
+    }
+  } else {
+    if (next) startSimTimer();
+    else clearInterval(state.timerId);
+  }
+  syncUI();
+}
+
+function switchTrack(trackKey) {
+  if (state.track === trackKey && audioEl.getAttribute('src')) return;
+  audioEl.pause();
+  state.track = trackKey;
+  state.currentTime = 0;
+  state.isPlaying = false;
+  state.hasRealAudio = true;
+  audioEl.src = AUDIO_FILES[trackKey];
+  audioEl.playbackRate = state.speeds[state.speedIdx];
+  audioEl.load();
+  audioModeBadge.textContent = 'Sesli Ders';
+  syncUI();
+}
+
+function switchTrackAndPlay(trackKey, timeSec) {
+  if (state.track !== trackKey) switchTrack(trackKey);
+  seekTo(timeSec);
+  togglePlay(true);
+  showToast(`🎧 ${TRACKS[trackKey].title} (${fmtTime(timeSec)})`);
+}
+
+function setDrawerOpen(open) {
+  state.drawerOpen = open;
+  topicDrawer.classList.toggle('open', open);
+  toggleDrawerBtn.setAttribute('aria-expanded', String(open));
+  toggleDrawerIcon.textContent = open ? '▼' : '▲';
+}
+
+function applyFilter(filter) {
+  document.querySelectorAll('.part-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === filter));
+  document.querySelectorAll('.part-group').forEach(g => {
+    g.style.display = (filter === 'all' || g.dataset.part === filter) ? '' : 'none';
+  });
+}
+
+// Event Listeners
+document.querySelectorAll('.part-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyFilter(btn.dataset.filter));
+});
+playPauseBtn.addEventListener('click', () => togglePlay());
+document.getElementById('back15Btn').addEventListener('click', () => seekTo(state.currentTime - 15));
+document.getElementById('fwd15Btn').addEventListener('click', () => seekTo(state.currentTime + 15));
+seekBar.addEventListener('input', (e) => seekTo(Number(e.target.value)));
+speedBtn.addEventListener('click', () => {
+  state.speedIdx = (state.speedIdx + 1) % state.speeds.length;
+  audioEl.playbackRate = state.speeds[state.speedIdx];
+  syncUI();
+});
+toggleDrawerBtn.addEventListener('click', () => setDrawerOpen(!state.drawerOpen));
+document.getElementById('closeDrawerBtn').addEventListener('click', () => setDrawerOpen(false));
+
+audioEl.addEventListener('loadedmetadata', () => { audioEl.playbackRate = state.speeds[state.speedIdx]; syncUI(); });
+audioEl.addEventListener('error', () => { state.isPlaying = false; syncUI(); showToast('Ses yüklenemedi.'); });
+audioEl.addEventListener('timeupdate', () => {
+  if (!state.hasRealAudio) return;
+  state.currentTime = audioEl.currentTime;
+  syncUI();
+});
+audioEl.addEventListener('ended', () => {
+  state.isPlaying = false;
+  syncUI();
+});
+
+// Init
+renderTopJumpBar();
+const initial = new URLSearchParams(location.search).get('term');
+switchTrack(initial === 'post' ? 'post' : 'pre');
+if (initial === 'post' || initial === 'pre') applyFilter(initial);
+syncUI();
+</script>
+</body>
+</html>
